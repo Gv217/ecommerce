@@ -10,6 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { getProductById } from "@/data/products";
 import { useCart } from "@/contexts/CartContext";
+import Product360Viewer from "@/components/Product360Viewer";
+import ProductVideoPlayer from "@/components/ProductVideoPlayer";
 
 type ViewTab = "images" | "3d" | "video";
 
@@ -22,9 +24,6 @@ const ProductDetailPage = () => {
   const [selectedRam, setSelectedRam] = useState(0);
   const [selectedStorage, setSelectedStorage] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [rotation, setRotation] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const [dragStart, setDragStart] = useState(0);
 
   if (!product) {
     return (
@@ -43,20 +42,6 @@ const ProductDetailPage = () => {
     { key: "video", label: "Video", icon: <Play className="w-4 h-4" /> },
   ];
 
-  const handleMouseDown = (e: React.MouseEvent) => {
-    if (activeTab !== "3d") return;
-    setIsDragging(true);
-    setDragStart(e.clientX);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    const delta = e.clientX - dragStart;
-    setRotation((prev) => prev + delta * 0.5);
-    setDragStart(e.clientX);
-  };
-
-  const handleMouseUp = () => setIsDragging(false);
 
   return (
     <div className="space-y-8">
@@ -91,37 +76,15 @@ const ProductDetailPage = () => {
           </div>
 
           <Card className="glass-card overflow-hidden">
-            <div
-              className="relative aspect-[4/3] flex items-center justify-center bg-secondary/20 overflow-hidden select-none"
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseUp}
-            >
+            <div className="relative aspect-[4/3] flex items-center justify-center bg-secondary/20 overflow-hidden select-none">
               {activeTab === "images" && (
                 <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
               )}
               {activeTab === "3d" && (
-                <div className="relative w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="max-w-[80%] max-h-[80%] object-contain transition-transform"
-                    style={{ transform: `perspective(800px) rotateY(${rotation}deg)` }}
-                    draggable={false}
-                  />
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 text-xs text-muted-foreground bg-background/60 px-3 py-1.5 rounded-full backdrop-blur-sm">
-                    <RotateCw className="w-3 h-3" /> Drag to rotate
-                  </div>
-                </div>
+                <Product360Viewer frames={product.frames360} productName={product.name} />
               )}
               {activeTab === "video" && (
-                <div className="flex flex-col items-center gap-4 text-muted-foreground">
-                  <div className="w-20 h-20 rounded-full border-2 border-primary flex items-center justify-center">
-                    <Play className="w-8 h-8 text-primary ml-1" />
-                  </div>
-                  <p className="text-sm">Product Video</p>
-                </div>
+                <ProductVideoPlayer videoUrl={product.videoUrl} productName={product.name} posterImage={product.image} />
               )}
             </div>
           </Card>

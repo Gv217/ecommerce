@@ -33,6 +33,8 @@ export interface ProductData {
   reviews: number;
   has360: boolean;
   image: string;
+  frames360: string[];
+  videoUrl: string;
   description: string;
   colors: string[];
   ramOptions: string[];
@@ -57,6 +59,8 @@ export const products: ProductData[] = [
     reviews: 342,
     has360: true,
     image: laptopImg,
+    frames360: [0,1,2,3,4].map(i => `/images/products/360/laptop/frame-${i}.jpg`),
+    videoUrl: "https://www.youtube.com/embed/0SaWjbPKuNI",
     description: "Flagship ultrabook with M4 Pro chip, 48GB RAM, 2TB SSD, Liquid Retina XDR display. Built for creators and developers.",
     colors: ["Space Black", "Silver", "Starlight"],
     ramOptions: ["24GB", "36GB", "48GB"],
@@ -89,6 +93,8 @@ export const products: ProductData[] = [
     reviews: 891,
     has360: false,
     image: headphonesImg,
+    frames360: [0,1,2,3,4].map(i => `/images/products/360/headphones/frame-${i}.jpg`),
+    videoUrl: "https://www.youtube.com/embed/a1EbpGMtgV4",
     description: "Premium noise-cancelling headphones with spatial audio, 40-hour battery, and ultra-comfort ear cushions.",
     colors: ["Midnight Black", "Arctic White"],
     ramOptions: [],
@@ -120,6 +126,8 @@ export const products: ProductData[] = [
     reviews: 214,
     has360: true,
     image: cameraImg,
+    frames360: [0,1,2,3,4].map(i => `/images/products/360/camera/frame-${i}.jpg`),
+    videoUrl: "https://www.youtube.com/embed/ePkzC6jNq4E",
     description: "Professional mirrorless camera with 61MP sensor, 8K video, and advanced AI autofocus system.",
     colors: ["Black"],
     ramOptions: [],
@@ -151,6 +159,8 @@ export const products: ProductData[] = [
     reviews: 567,
     has360: false,
     image: monitorImg,
+    frames360: [0,1,2,3,4].map(i => `/images/products/360/monitor/frame-${i}.jpg`),
+    videoUrl: "https://www.youtube.com/embed/gOGSMDAbxXI",
     description: "Professional 4K IPS monitor with 99% DCI-P3, HDR1000, and USB-C 96W power delivery.",
     colors: ["Space Gray", "Silver"],
     ramOptions: [],
@@ -180,6 +190,8 @@ export const products: ProductData[] = [
     reviews: 1204,
     has360: true,
     image: smartwatchImg,
+    frames360: [0,1,2,3,4].map(i => `/images/products/360/smartwatch/frame-${i}.jpg`),
+    videoUrl: "https://www.youtube.com/embed/x2xgpG0eKCY",
     description: "Advanced smartwatch with health monitoring, GPS, and 5-day battery life.",
     colors: ["Titanium", "Midnight", "Desert Sand"],
     ramOptions: [],
@@ -209,6 +221,8 @@ export const products: ProductData[] = [
     reviews: 2340,
     has360: true,
     image: smartphoneImg,
+    frames360: [0,1,2,3,4].map(i => `/images/products/360/smartphone/frame-${i}.jpg`),
+    videoUrl: "https://www.youtube.com/embed/in5rASREIew",
     description: "Flagship smartphone with 200MP camera, 6.9\" LTPO AMOLED, and all-day battery.",
     colors: ["Obsidian", "Lunar White", "Ocean Blue"],
     ramOptions: ["12GB", "16GB"],
